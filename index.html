@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>민경T와 함께 하는 1년 되돌아보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#111517;--mid:#525C60;--soft:#8A9296;--line:#E2E5E2;--line2:#EFF1EE;--wash:#F5F7F5;--acc:#2B3338;--on-acc:#fff;--paper:#fff;--place:#3D5A6C;--place-w:#EEF2F5;--place-l:#CBD6DE;--food:#9A7128;--food-w:#F7F2E6;--food-l:#E6D9B8;--warn:#9A4747;--warn-w:#F8EEEE;--warn-l:#E6C8C8;--f:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--w:980px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E9ECEA;--mid:#A8AFAC;--soft:#7D8582;--line:#2E3432;--line2:#252A28;--wash:#1C2120;--acc:#D3D8DA;--on-acc:#121615;--paper:#121615;--place:#9DB6C6;--place-w:#1C2328;--place-l:#33414B;--food:#D4B06A;--food-w:#29241A;--food-l:#4A3F28;--warn:#D99191;--warn-w:#2A1D1D;--warn-l:#4D3232;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#E9ECEA;--mid:#A8AFAC;--soft:#7D8582;--line:#2E3432;--line2:#252A28;--wash:#1C2120;--acc:#D3D8DA;--on-acc:#121615;--paper:#121615;--place:#9DB6C6;--place-w:#1C2328;--place-l:#33414B;--food:#D4B06A;--food-w:#29241A;--food-l:#4A3F28;--warn:#D99191;--warn-w:#2A1D1D;--warn-l:#4D3232;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+input,button,select,textarea{font-family:inherit;color:inherit;max-width:100%}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--place)}
+header.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.hin{max-width:var(--w);margin:0 auto;padding:8px 30px 10px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:6px;min-height:22px}
+.brand .sp{flex:1}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.status{font-size:12px;color:var(--soft)}
+.progress{width:64px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress>span{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.link{border:none;background:none;font-size:12px;color:var(--mid);padding:2px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.link:hover{color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper)}
+.seg button{flex:1 1 0;min-width:0;border:none;border-right:1px solid var(--line);background:none;padding:9px 6px;font-size:14px;line-height:1.4;color:var(--mid);text-wrap:balance}
+.seg button:last-child{border-right:none}
+.seg button:hover:not(.active){background:var(--wash)}
+.seg button.active{background:var(--acc);color:var(--on-acc);font-weight:600}
+.seg button.done:not(.active)::after{content:" ✓";color:var(--place);font-weight:600}
+.shell{max-width:var(--w);margin:0 auto;padding:30px 30px 70px}
+.mast{border-bottom:2px solid var(--acc);padding-bottom:16px;margin-bottom:24px}
+.mast h1{font-size:clamp(22px,5.2vw,30px);font-weight:700;color:var(--acc);line-height:1.35;letter-spacing:-.02em}
+.mast p{font-size:14px;color:var(--mid);margin-top:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wizard-panel:not([hidden]){animation:fadeUp .4s cubic-bezier(.16,1,.3,1)}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}
+.sec-n{font-size:13px;font-weight:600;color:var(--acc);white-space:nowrap}
+.sec-t{font-size:19px;font-weight:600;color:var(--ink);line-height:1.5}
+.sub{font-size:15px;color:var(--mid);margin-bottom:16px;line-height:1.8}
+.question{border-top:1px solid var(--line2);padding-top:18px;margin-top:20px}
+.qtitle{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.num{font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}
+.req{font-size:12px;font-weight:600;color:var(--warn)}
+.opt{font-size:12px;font-weight:600;color:var(--soft)}
+.hint{display:block;font-size:14px;color:var(--mid);line-height:1.85;margin-bottom:9px;padding-left:9px;border-left:2px solid var(--line)}
+.hint b{color:var(--ink);font-weight:600}
+.callout{background:var(--wash);border:1px solid var(--line);border-radius:3px;padding:13px 15px;font-size:13.5px;color:var(--mid);line-height:1.9;margin:16px 0}
+.callout b{color:var(--acc);font-weight:600}
+.callout.place{background:var(--place-w);border-color:var(--place-l)}.callout.place b{color:var(--place)}
+.callout.warm{background:var(--food-w);border-color:var(--food-l)}.callout.warm b{color:var(--food)}
+.callout.warn{background:var(--warn-w);border-color:var(--warn-l)}.callout.warn b{color:var(--warn)}
+.callout ul{margin:4px 0 2px 20px}.callout p{margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.field label{display:block;font-size:13px;color:var(--soft);margin-bottom:5px;letter-spacing:.03em}
+input[type=text],select,textarea{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:3px;font-size:16px;padding:9px 11px;min-height:44px;line-height:1.6}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--mid) 50%),linear-gradient(135deg,var(--mid) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{resize:vertical;min-height:150px;line-height:1.85}
+textarea.lg{min-height:240px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 1px var(--acc)}
+::placeholder{color:var(--soft);opacity:.85}
+.meta{display:flex;justify-content:flex-end;gap:10px;font-size:12.5px;color:var(--soft);margin-top:5px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--mid);border-radius:4px;padding:9px 19px;font-size:15px;min-height:44px}
+.btn:hover{background:var(--wash)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.wizard-controls{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:26px;padding:16px 0 12px;border-top:1px solid var(--line2);position:sticky;bottom:0;z-index:20;background:var(--paper)}
+.wizard-counter{font-size:13px;color:var(--soft)}
+.savebox{border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin-top:18px}
+.savebox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.savebox .btn{flex:1 1 150px}
+#msg{font-size:14px;color:var(--mid);margin-top:10px}
+#msg.ok{color:var(--place);font-weight:600}#msg.err{color:var(--warn);font-weight:600}
+.footer{color:var(--soft);font-size:12px;margin-top:34px;line-height:1.8;text-align:center}
+#offline{display:none}
+/* 담임 화면 */
+#teacher{display:none}
+.big{font-size:34px;font-weight:700;color:var(--acc);line-height:1.2}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:14px 0}
+.ngrid button{min-height:46px;border:1px solid var(--line);background:var(--paper);border-radius:3px;font-size:15px;color:var(--mid)}
+.ngrid button.done{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+.ngrid button.dup{background:var(--warn);border-color:var(--warn);color:var(--paper);font-weight:600}
+.ngrid button.sel{outline:2px solid var(--place);outline-offset:2px}
+.trow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+dl{margin:0}dt{font-size:13px;color:var(--soft);margin-top:14px;letter-spacing:.03em}dd{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--line);padding-left:9px}
+@media(max-width:640px){
+.hin,.shell{padding-left:16px;padding-right:16px}
+.shell{padding-top:24px;padding-bottom:96px}
+.seg{flex-wrap:wrap}
+.seg button{flex:1 0 50%;font-size:13px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.seg button:nth-child(2n){border-right:none}
+.seg button:last-child{flex-basis:100%}
+.wizard-controls{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 16px;border-top:1px solid var(--line)}
+.wizard-controls .btn{flex:1;padding:9px 8px}
+.wizard-counter{flex:0 0 52px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<header class="top"><div class="hin">
+<div class="brand"><span class="sp"></span><span class="tools" id="pbar"><span class="status" id="saveStatus" aria-live="polite">작성 중인 내용은 이 기기에 자동 저장돼요</span><span class="progress" title="작성 진행률"><span id="progressFill"></span></span><span class="status" id="progressText">0%</span></span></div>
+<nav aria-label="목차" class="seg" id="seg"><button type="button" data-go="0">1. 인적사항</button><button type="button" data-go="1">2. 학급 활동</button><button type="button" data-go="2">3. 진로 활동</button><button type="button" data-go="3">4. 자율·자치 활동</button><button type="button" data-go="4">5. 읽은 책</button><button type="button" data-go="5">6. 성찰하기</button><button type="button" data-go="6">7. 하고 싶은 말</button></nav>
+</div></header>
+<main class="shell">
+<div class="mast"><h1>민경T와 함께 하는 1년 되돌아보기</h1><p>올해 내가 학급에서 어떤 일을 했는지 적어 주세요. 1학기 때 내용도 같이 적어 주세요~</p></div>
+<div id="student">
+<div class="callout warn" id="offline"><b>아직 제출 주소가 설정되지 않았어요.</b> 선생님께 알려 주세요.</div>
+<form id="f" autocomplete="off" novalidate>
+<section class="wizard-panel" data-step="0"><div class="sec-h"><span class="sec-n">1</span><h2 class="sec-t">학생 정보</h2></div><p class="sub">출석 번호를 반드시 골라 주세요. 이름은 적지 않습니다.</p><div class="question"><div class="qtitle"><label for="num">출석 번호</label><span class="req">필수</span></div><select id="num"><option value="">번호를 고르세요</option></select></div>
+<div class="callout warn"><b>꼭! 지켜 주세요</b><p>자신의 출석 번호를 반드시 고르도록 하고, 자신이나 다른 친구의 개인정보가 포함되지 않도록 해 주세요. 친구와 함께 한 일을 적을 때에는 이름 대신 '친구' 또는 '모둠원' 등으로 순화해 주세요. 제출했더라도 다시 수정할 수 있어요.</p></div>
+<div class="callout warm"><b>작성 안내</b><ul><li>위쪽 단계 탭이나 아래 '다음' 버튼으로 이동하며 적어요.</li><li>마지막 단계에서 <b>제출하기</b>를 누르면 바로 선생님께 제출돼요. 파일을 따로 저장하지 않아도 됩니다.</li><li>작성 중인 내용은 이 기기(브라우저)에 자동으로 임시 저장돼요. 고칠 때는 처음 썼던 기기와 브라우저로 들어오면 내용이 그대로 남아 있어요.</li><li>쓰지 않은 칸이 있어도 제출할 수 있고, 다시 들어와 고친 뒤 다시 제출하면 새 내용으로 바뀌어요.</li></ul></div></section>
+<section class="wizard-panel" data-step="1" hidden><div class="sec-h"><span class="sec-n">2</span><h2 class="sec-t">학급 활동</h2></div><p class="sub">1인 1역, 학급 임원 등 자신이 맡았던 역할과 어떤 일을 했는지에 대해 적어요.</p><div class="question"><div class="grid2"><div class="field"><label for="role1">1학기에 맡은 역할</label><input type="text" id="role1" maxlength="150" placeholder="예: 학급 반장, 정보 도우미"></div><div class="field"><label for="role2">2학기에 맡은 역할</label><input type="text" id="role2" maxlength="150" placeholder="예: 학급 부반장, 분리수거 도우미"></div></div></div><div class="question"><div class="qtitle"><label for="roleDo">역할을 위해 노력한 점</label></div><textarea id="roleDo" maxlength="3000" class="lg" placeholder="예: 매일 아침 칠판 일정표를 고쳐 쓰고, 빠진 날에는 짝에게 부탁해 두었다."></textarea><div class="meta"><span class="cnt" data-for="roleDo"></span></div></div></section>
+<section class="wizard-panel" data-step="2" hidden><div class="sec-h"><span class="sec-n">3</span><h2 class="sec-t">진로 활동</h2></div><p class="sub">희망 진로와 진로를 위해 한 일을 적어요.</p><div class="question"><div class="grid2"><div class="field"><label for="job1">학년 초 희망 진로</label><input type="text" id="job1" maxlength="150" placeholder=""></div><div class="field"><label for="job2">지금 희망 진로</label><input type="text" id="job2" maxlength="150" placeholder=""></div></div></div><div class="question"><div class="qtitle"><label for="jobWhy">해당 진로를 희망하는 이유</label></div><textarea id="jobWhy" maxlength="2000" class="" placeholder="학년 초와 비교해 희망 진로가 바뀌었다면 그 이유도 같이 적어 주세요."></textarea><div class="meta"><span class="cnt" data-for="jobWhy"></span></div></div><div class="question"><div class="qtitle"><label for="jobDo">진로를 위해 노력한 점</label></div><textarea id="jobDo" maxlength="3000" class="lg" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="jobDo"></span></div></div></section>
+<section class="wizard-panel" data-step="3" hidden><div class="sec-h"><span class="sec-n">4</span><h2 class="sec-t">자율·자치 활동</h2></div><p class="sub">학급회의, 학교 행사, 캠페인 활동 등 학교 안에서 참여한 활동에 대해 적어요.</p><div class="question"><div class="qtitle"><label for="auto">참여한 활동과 그 안에서 맡은 일</label></div><span class="hint">활동마다 한 줄씩 적어요.</span><textarea id="auto" maxlength="3000" class="lg" placeholder="예: 5월 체육대회 - 반 응원 문구 정하는 회의 진행"></textarea><div class="meta"><span class="cnt" data-for="auto"></span></div></div><div class="question"><div class="qtitle"><label for="autoLearn">활동을 바탕으로 느낀 점</label></div><textarea id="autoLearn" maxlength="2000" class="" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="autoLearn"></span></div></div></section>
+<section class="wizard-panel" data-step="4" hidden><div class="sec-h"><span class="sec-n">5</span><h2 class="sec-t">읽은 책</h2></div><p class="sub">책 제목, 지은이, 읽고 느낀 점을 한 줄씩 적어요.</p><div class="question"><div class="qtitle"><label for="books">읽은 책</label></div><span class="hint">책 한 권마다 한 줄씩 적어요.</span><textarea id="books" maxlength="3000" class="lg" placeholder="예: 책 제목 / 지은이 / 읽고 느낀 점"></textarea><div class="meta"><span class="cnt" data-for="books"></span></div></div></section>
+<section class="wizard-panel" data-step="5" hidden><div class="sec-h"><span class="sec-n">6</span><h2 class="sec-t">성찰하기</h2></div><p class="sub">한 해를 돌아보며 나에 대해 솔직하게 적어요.</p><div class="question"><div class="qtitle"><label for="change">학년 초와 비교해 스스로 달라졌다고 느끼는 점</label></div><textarea id="change" maxlength="2000" class="" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="change"></span></div></div><div class="question"><div class="qtitle"><label for="strength">내가 생각하는 나만의 장점</label></div><textarea id="strength" maxlength="2000" class="" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="strength"></span></div></div><div class="question"><div class="qtitle"><label for="weak">내가 생각하는 나만의 단점</label></div><span class="hint">단점과 함께 <b>단점을 극복하기 위해 노력한 점</b>도 같이 적어 주세요.</span><textarea id="weak" maxlength="2000" class="" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="weak"></span></div></div></section>
+<section class="wizard-panel" data-step="6" hidden><div class="sec-h"><span class="sec-n">7</span><h2 class="sec-t">담임 선생님께 하고 싶은 말</h2></div><div class="question"><div class="qtitle"><label for="memo">담임 선생님께 하고 싶은 말</label></div><textarea id="memo" maxlength="2000" class="" placeholder=""></textarea><div class="meta"><span class="cnt" data-for="memo"></span></div></div><div class="callout place"><b>자료 제출 안내</b><p>학급, 진로, 자율·자치 활동에서 작성한 활동지나 보고서 등 자료가 있는 경우 선생님께 카카오톡이나 메일(meink0@naver.com)로 제출해 주세요.</p></div>
+<div class="savebox"><div class="row"><button class="btn primary" id="send" type="submit">제출하기</button></div><p id="msg" aria-live="polite">출석 번호를 고른 뒤 제출하기를 누르세요.</p></div></section>
+</form>
+<div class="wizard-controls"><button class="btn" id="prevStep" type="button">← 이전</button><span class="wizard-counter" id="stepCounter" aria-live="polite">1 / 7</span><button class="btn primary" id="nextStep" type="button">다음 →</button></div>
+</div>
+<p class="footer">민경T와 함께 하는 1년 되돌아보기 · 2학년 2반</p>
+</main>
+
+<script>
+{
+/* ▼ 구글 Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣으세요 (https://script.google.com/macros/s/.../exec) */
+const SCRIPT_URL='여기에_웹앱_URL을_붙여_넣으세요';
+
+const FIELDS=['role1','role2','roleDo','job1','job2','jobWhy','jobDo','auto','autoLearn','books','change','strength','weak','memo'];
+const N=35,KEY='review2026-draft',$=i=>document.getElementById(i),sel=$('num');
+for(let i=1;i<=N;i++){const o=document.createElement('option');o.value=String(i);o.textContent=i+'번';sel.appendChild(o)}
+const panels=[...document.querySelectorAll('.wizard-panel')],segBtns=[...document.querySelectorAll('#seg button')];
+let step=0;
+const STEPF=panels.map(p=>[...p.querySelectorAll('input,textarea,select')].map(e=>e.id));
+const filled=i=>STEPF[i].some(id=>$(id).value.trim());
+const refresh=()=>{
+panels.forEach((p,i)=>p.hidden=i!==step);
+segBtns.forEach((b,i)=>{b.classList.toggle('active',i===step);b.classList.toggle('done',filled(i));b.setAttribute('aria-current',i===step?'step':'false')});
+$('stepCounter').textContent=(step+1)+' / '+panels.length;
+$('prevStep').disabled=step===0;$('nextStep').hidden=step===panels.length-1;
+const all=STEPF.flat(),n=all.filter(id=>$(id).value.trim()).length,pc=Math.round(n/all.length*100);
+$('progressFill').style.width=pc+'%';$('progressText').textContent=pc+'%';
+};
+const go=i=>{step=Math.max(0,Math.min(panels.length-1,i));refresh();scrollTo({top:0,behavior:'smooth'})};
+segBtns.forEach((b,i)=>b.onclick=()=>go(i));
+$('prevStep').onclick=()=>go(step-1);$('nextStep').onclick=()=>go(step+1);
+document.querySelectorAll('.cnt').forEach(c=>{const t=$(c.dataset.for);const u=()=>c.textContent=t.value.length.toLocaleString()+' / '+t.maxLength.toLocaleString()+'자';t.addEventListener('input',u);u()});
+const msg=$('msg'),ss=$('saveStatus');
+const say=(m,c)=>{msg.textContent=m;msg.className=c||''};
+const fmt=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const collect=()=>{const d={num:sel.value};FIELDS.forEach(k=>d[k]=$(k).value.trim());return d};
+/* 이 기기에 임시 저장 */
+let tm=null;
+const saveLocal=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{const d=collect();d._sent=(JSON.parse(localStorage.getItem(KEY)||'{}')._sent)||0;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}},400)};
+document.addEventListener('input',()=>{refresh();saveLocal()});document.addEventListener('change',()=>{refresh();saveLocal()});
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){if(d.num)sel.value=d.num;FIELDS.forEach(k=>{if(typeof d[k]==='string'){$(k).value=d[k];$(k).dispatchEvent(new Event('input'))}});if(d._sent){ss.textContent='제출 완료 '+fmt(d._sent);say(fmt(d._sent)+'에 제출했어요. 고친 뒤 다시 제출하면 새 내용으로 바뀌어요.','ok')}}}catch(e){}
+const ready=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL);
+if(!ready)$('offline').style.display='block';
+$('f').addEventListener('submit',async e=>{
+e.preventDefault();
+if(!ready){say('아직 제출 주소가 설정되지 않았어요. 선생님께 알려 주세요.','err');return}
+if(!sel.value){say('1단계에서 출석 번호를 먼저 골라 주세요.','err');go(0);setTimeout(()=>sel.focus(),300);return}
+const data=collect();
+$('send').disabled=true;say('제출하는 중...');
+try{
+const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+const j=await r.json();
+if(!j.ok)throw new Error(j.error||'알 수 없는 오류');
+const now=Date.now();
+try{const d=collect();d._sent=now;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ss.textContent='제출 완료 '+fmt(now);
+say(data.num+'번 제출 완료 ('+fmt(now)+'). 고칠 내용이 있으면 고친 뒤 다시 제출하세요.','ok');
+}catch(err){say('제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 보세요. 계속 안 되면 선생님께 알려 주세요. ('+(err&&err.message||err)+')','err')}
+finally{$('send').disabled=false}
+});
+refresh();
+}
+</script>
+</body></html>
