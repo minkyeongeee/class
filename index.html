@@ -161,7 +161,8 @@ let tm=null;
 const saveLocal=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{const d=collect();d._sent=(JSON.parse(localStorage.getItem(KEY)||'{}')._sent)||0;localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}},400)};
 document.addEventListener('input',()=>{refresh();saveLocal()});document.addEventListener('change',()=>{refresh();saveLocal()});
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){if(d.num)sel.value=d.num;FIELDS.forEach(k=>{if(typeof d[k]==='string'){$(k).value=d[k];$(k).dispatchEvent(new Event('input'))}});if(d._sent){ss.textContent='제출 완료 '+fmt(d._sent);say(fmt(d._sent)+'에 제출했어요. 고친 뒤 다시 제출하면 새 내용으로 바뀌어요.','ok')}}}catch(e){}
-const ready=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL);
+const URL_=String(SCRIPT_URL).trim();
+const ready=/^https:\/\/script\.google(usercontent)?\.com\/.+\/(exec|dev)(\?.*)?$/.test(URL_);
 if(!ready)$('offline').style.display='block';
 $('f').addEventListener('submit',async e=>{
 e.preventDefault();
@@ -170,7 +171,7 @@ if(!sel.value){say('1단계에서 출석 번호를 먼저 골라 주세요.','er
 const data=collect();
 $('send').disabled=true;say('제출하는 중...');
 try{
-const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
 const j=await r.json();
 if(!j.ok)throw new Error(j.error||'알 수 없는 오류');
 const now=Date.now();
